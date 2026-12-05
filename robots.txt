@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://terryleestl.github.io/tlcelectric-site/sitemap.xml
