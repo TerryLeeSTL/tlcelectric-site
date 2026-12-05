@@ -10,7 +10,7 @@ python3 -m http.server 8080
 
 Then open http://localhost:8080
 
-Internal links and assets use relative paths (`services.html`, `css/styles.css`). That same set of files works at `https://terryleestl.github.io/tlcelectric-site/` and, later, at the root of `https://tlcelectric.co`. Do not change those to root-absolute paths such as `/css/styles.css`. Those break on the project site, where the site lives under `/tlcelectric-site/`.
+Internal links and assets use relative paths (`services.html`, `css/styles.css`). Those paths work at the root of `https://tlcelectric.co/` and still work at `https://terryleestl.github.io/tlcelectric-site/`. Do not change them to root-absolute paths such as `/css/styles.css`. Those break on the project site, where the site lives under `/tlcelectric-site/`.
 
 ## Pages
 
@@ -27,7 +27,7 @@ Internal links and assets use relative paths (`services.html`, `css/styles.css`)
 | `sitemap.xml`, `robots.txt` | Crawling. |
 | `site.webmanifest`, `assets/` | Name, icons, and the social sharing image. |
 
-The header, footer, license lines, and mobile call bar are copied on every page. A phone, email, or license change has to be made in each HTML file, and the public URL also has to be updated in `sitemap.xml` and `robots.txt`.
+The header, footer, license lines, and mobile call bar are copied on every page. A phone, email, or license change has to be made in each HTML file. Canonical URLs, Open Graph URLs, JSON-LD, `sitemap.xml`, and `robots.txt` use `https://tlcelectric.co`.
 
 ## Facts to keep exact
 
@@ -87,9 +87,9 @@ The form needs JavaScript for the mailto draft. If JavaScript is off, the page t
 
 `.github/workflows/pages.yml` runs on every push to `main`. It checks out the repo, runs `actions/configure-pages` with `enablement: true`, uploads the site with `actions/upload-pages-artifact`, and publishes it with `actions/deploy-pages`.
 
-There is no `CNAME` file. The preview address is:
+The public site is `https://tlcelectric.co`. The project address `https://terryleestl.github.io/tlcelectric-site/` still serves the same files.
 
-https://terryleestl.github.io/tlcelectric-site/
+A `CNAME` file at the repository root contains `tlcelectric.co`. GitHub Actions deploys ignore that file. Set the custom domain under **Settings > Pages > Custom domain**: enter `tlcelectric.co` and save. Turn on **Enforce HTTPS** after GitHub issues the certificate.
 
 `enablement: true` asks GitHub to turn Pages on. GitHub’s built-in workflow token is not allowed to do that. If the “Configure GitHub Pages” step fails on a new repository, turn Pages on once by hand:
 
@@ -100,25 +100,22 @@ https://terryleestl.github.io/tlcelectric-site/
 
 After Pages is set to GitHub Actions, later pushes to `main` publish on their own. You can also run the workflow with **Run workflow** on the Actions tab.
 
-## Point tlcelectric.co at the site later
+## Custom domain
 
-Do this only after the GitHub Pages preview looks right. Do not add a `CNAME` file before that.
+The custom domain is `tlcelectric.co`. It is set under **Settings > Pages > Custom domain**. GitHub Actions deploys ignore the `CNAME` file, so that setting is what attaches the domain. The file is still in the repo, and its only line is `tlcelectric.co`.
 
-1. In the repository, go to **Settings > Pages > Custom domain**, enter `tlcelectric.co`, and save. Turn on **Enforce HTTPS** after GitHub issues the certificate.
-2. At the DNS host for `tlcelectric.co`, point the apex domain at GitHub Pages. Remove any other `A`, `AAAA`, or `CNAME` records on `@` that would conflict, including a default parking record some registrars add.
-   - `A` records on `@`:
-     - `185.199.108.153`
-     - `185.199.109.153`
-     - `185.199.110.153`
-     - `185.199.111.153`
-   - `AAAA` records on `@`:
-     - `2606:50c0:8000::153`
-     - `2606:50c0:8001::153`
-     - `2606:50c0:8002::153`
-     - `2606:50c0:8003::153`
-   - Optional `www`: a `CNAME` from `www` to `terryleestl.github.io`.
-3. Confirm those addresses still match GitHub’s current documentation before changing DNS: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). DNS can take a while to update. GitHub also recommends verifying the domain so someone else cannot claim it.
-4. In this repository, search for `https://terryleestl.github.io/tlcelectric-site` and replace it with `https://tlcelectric.co`. That string is the canonical URL, Open Graph and Twitter image URLs, the LocalBusiness JSON-LD `url`, `image`, and `logo`, plus `sitemap.xml` and `robots.txt`. Page links such as `services.html` stay relative.
-5. Commit and push to `main`. The workflow publishes the update.
+DNS for the apex domain points at GitHub Pages. Remove any other `A`, `AAAA`, or `CNAME` records on `@` that would conflict, including a default parking record some registrars add.
 
-With a GitHub Actions deploy, the custom domain is stored in the Pages settings. A `CNAME` file is not required. If you add one later, its only line should be `tlcelectric.co`.
+- `A` records on `@`:
+  - `185.199.108.153`
+  - `185.199.109.153`
+  - `185.199.110.153`
+  - `185.199.111.153`
+- `AAAA` records on `@`:
+  - `2606:50c0:8000::153`
+  - `2606:50c0:8001::153`
+  - `2606:50c0:8002::153`
+  - `2606:50c0:8003::153`
+- Optional `www`: a `CNAME` from `www` to `terryleestl.github.io`.
+
+Confirm those addresses still match GitHub’s current documentation: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). DNS can take a while to update. GitHub also recommends verifying the domain so someone else cannot claim it.
