@@ -4,8 +4,8 @@
   "description": "Licensed electrician based in Ballwin, Missouri, serving the St. Louis area.",
   "start_url": "./",
   "display": "browser",
-  "background_color": "#0c1926",
-  "theme_color": "#0c1926",
+  "background_color": "#111111",
+  "theme_color": "#111111",
   "icons": [
     {
       "src": "assets/favicon-32.png",

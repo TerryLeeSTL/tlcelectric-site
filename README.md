@@ -10,7 +10,15 @@ python3 -m http.server 8080
 
 Then open http://localhost:8080
 
-Internal links and assets use relative paths (`services.html`, `css/styles.css`). Those paths work at the root of `https://tlcelectric.co/` and still work at `https://terryleestl.github.io/tlcelectric-site/`. Do not change them to root-absolute paths such as `/css/styles.css`. Those break on the project site, where the site lives under `/tlcelectric-site/`.
+Internal links and assets use relative paths (`services.html`, `css/styles.css`, `assets/logo-white-gold.svg`). Those paths work at the root of `https://tlcelectric.co/` and still work at `https://terryleestl.github.io/tlcelectric-site/`. Do not change them to root-absolute paths such as `/css/styles.css`. Those break on the project site, where the site lives under `/tlcelectric-site/`.
+
+## Brand
+
+Customer-facing copy uses the DBA **TLC Electric**. The legal name TLC Electric LLC stays in the copyright line, in structured data as `legalName`, and on the About page legal-name row.
+
+The header and footer use `assets/logo-white-gold.svg` (white and `#F4B82A`) because those surfaces are charcoal. `assets/logo-color.svg` and `assets/logo-color.png` are the black-and-gold logo for light backgrounds, print, and the logo URL in structured data. The favicon is the gold lightning bolt from that mark.
+
+Palette: ink `#111111`, charcoal `#1A1A1A` and `#222222`, gold `#F4B82A` with `#111111` text on gold buttons, hover `#D99B16`, and `#8A5E0A` where gold is text on white (small text needs that darker gold to stay WCAG AA). Neutrals are `#FFFFFF` and `#F7F7F5`.
 
 ## Pages
 
@@ -25,7 +33,7 @@ Internal links and assets use relative paths (`services.html`, `css/styles.css`)
 | `css/styles.css` | All visual styling. |
 | `js/main.js` | Mobile menu, and the mailto behavior for the estimate form. |
 | `sitemap.xml`, `robots.txt` | Crawling. |
-| `site.webmanifest`, `assets/` | Name, icons, and the social sharing image. |
+| `site.webmanifest`, `assets/` | Name, icons, the official logo files, and the social sharing image. |
 
 The header, footer, license lines, and mobile call bar are copied on every page. A phone, email, or license change has to be made in each HTML file. Canonical URLs, Open Graph URLs, JSON-LD, `sitemap.xml`, and `robots.txt` use `https://tlcelectric.co`.
 
