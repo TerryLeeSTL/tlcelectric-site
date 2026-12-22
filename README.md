@@ -24,9 +24,9 @@ Palette: ink `#111111`, charcoal `#1A1A1A` and `#222222`, gold `#F4B82A` with `#
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home. Hero, free-estimate and click-to-call buttons, license strip, service grid, short note on Terry, service-area summary. |
+| `index.html` | Home. Hero, free-estimate and click-to-call buttons, license strip, service grid, short company note, service-area summary. |
 | `services.html` | The eight services, each with a short description. |
-| `about.html` | Terry Lee Coffman, TLC Electric LLC, and the license, bond, and insurance facts. |
+| `about.html` | TLC Electric, founder Terry Lee Coffman, and the license, bond, and insurance facts. |
 | `service-area.html` | Ballwin base, St. Louis County, the City of St. Louis, and the greater metro. No street address. |
 | `estimate.html` | Estimate request form. |
 | `404.html` | Missing-page message. Marked `noindex`. |
@@ -42,7 +42,8 @@ The header, footer, license lines, and mobile call bar are copied on every page.
 Use only the facts already on the site. Do not add reviews, star ratings, testimonials, years in business, prices, project photos, or certifications that are not already stated.
 
 - TLC Electric LLC, doing business as TLC Electric
-- Owner Terry Lee Coffman, licensed master electrician, IBEW Local 1 member, union-trained electrician
+- Founded by Master Electrician Terry Lee Coffman, IBEW Local 1 member, union-trained electrician
+- Customer-facing service, request, scheduling, and follow-up copy uses TLC Electric, our team, we, and us. Keep founder mentions on About and short company notes. Do not imply that only Terry goes out to clients.
 - Based in Ballwin, Missouri. Do not publish a street address.
 - Service area: St. Louis County, the City of St. Louis, and the greater St. Louis metro
 - Phone `314-486-2844` (`tel:+13144862844`), email `terry@tlcelectric.co`
