@@ -31,7 +31,7 @@ Palette: ink `#111111`, charcoal `#1A1A1A` and `#222222`, gold `#F4B82A` with `#
 | `estimate.html` | Estimate request form. |
 | `404.html` | Missing-page message. Marked `noindex`. |
 | `css/styles.css` | All visual styling. |
-| `js/main.js` | Mobile menu, and the mailto behavior for the estimate form. |
+| `js/main.js` | Mobile menu, photo previews, and client-side photo compression for the estimate form. |
 | `sitemap.xml`, `robots.txt` | Crawling. |
 | `site.webmanifest`, `assets/` | Name, icons, the official logo files, and the social sharing image. |
 
@@ -58,39 +58,29 @@ The service dropdown on `estimate.html` and the `hasOfferCatalog` list in the JS
 
 ## Estimate form
 
-The form in `estimate.html` posts nowhere on the server. GitHub Pages has no backend. `js/main.js` watches the form and, only when `action` starts with `mailto:`, opens the visitor’s email app with the fields filled in and addressed to `terry@tlcelectric.co`. The visitor still has to send that message. The site does not store the request.
+The form in `estimate.html` POSTs to [FormSubmit](https://formsubmit.co) at `https://formsubmit.co/terry@tlcelectric.co`. GitHub Pages has no backend. FormSubmit emails the request to `terry@tlcelectric.co`. This website does not store it.
 
-To switch the form to [Formspree](https://formspree.io) later, change one attribute. In `estimate.html`, the form starts like this:
+The form uses `method="post"` and `enctype="multipart/form-data"` so optional photos can travel with the request. FormSubmit’s AJAX endpoint is documented with JSON bodies, which cannot carry file bytes, so this site uses a normal HTML POST. After a successful send, FormSubmit redirects to `https://tlcelectric.co/estimate.html?sent=1`, and the page shows a confirmation banner.
 
-```html
-<form id="estimate-form" class="form-card" action="mailto:terry@tlcelectric.co" method="post">
-```
-
-Replace the action with the Formspree endpoint, and leave everything else:
-
-```html
-<form id="estimate-form" class="form-card" action="https://formspree.io/f/yourFormId" method="post">
-```
-
-`js/main.js` lets any action that does not start with `mailto:` submit as a normal POST, which is what Formspree expects. Do not set `enctype="text/plain"`. Formspree needs the default URL encoding.
-
-Field names that Formspree will receive:
+Hidden FormSubmit fields:
 
 | Name | Field |
 | --- | --- |
-| `name` | Name |
-| `phone` | Phone |
-| `email` | Email (Formspree uses this as the reply-to address) |
-| `address` | Address or city |
-| `service` | Service type |
-| `description` | Description |
-| `contact_method` | Preferred contact method, `Phone` or `Email` |
-| `_subject` | Hidden. Email subject: `Website estimate request` |
-| `_gotcha` | Hidden honeypot. Leave it in the page. |
+| `_subject` | Email subject: `New TLC Electric Estimate Request` |
+| `_template` | `table` |
+| `_honey` | Honeypot. Leave it in the page. |
+| `_next` | `https://tlcelectric.co/estimate.html?sent=1` |
+| `_url` | `https://tlcelectric.co/estimate.html` |
 
-Formspree’s default thank-you page is shown after a successful post. After `tlcelectric.co` is connected, you can add a hidden `_next` field if you want people sent back to a page on this site. The same action-URL swap works for another form host that accepts a normal POST of these fields.
+Visitor fields: `name`, `phone`, `email`, `address`, `service`, `description`, `contact_method`. The `email` field is also FormSubmit’s reply-to address.
 
-The form needs JavaScript for the mailto draft. If JavaScript is off, the page tells the visitor to email or call directly.
+Photos are optional, up to 5 images. The picker uses `accept="image/*"` and `multiple`. `js/main.js` shows a thumbnail, file name, and size for each photo, with a Remove button. It resizes each image to about 1600px on the longest side and re-encodes it as JPEG at quality 0.82, then writes the smaller files back onto the file input with `DataTransfer`. If the browser cannot decode a file, such as some HEIC photos, the original file is kept. The form will not submit if the photos still add up to more than 9.5 MB.
+
+FormSubmit’s documentation allows several file input fields, with a 10 MB combined limit, and does not document a single `multiple` input. On submit, JavaScript therefore puts each photo on its own named field: `attachment`, `attachment_2`, `attachment_3`, `attachment_4`, and `attachment_5`. Without JavaScript, the original `attachment` field still posts.
+
+The first submission to a new FormSubmit address sends a one-time activation email to `terry@tlcelectric.co`. Open that message and confirm the form. Until that confirmation, later requests are not delivered as normal estimate emails, and uploaded files from the unconfirmed period are not kept. After activation, send one more test request with a photo and confirm it arrives.
+
+If JavaScript is off, the HTML form still submits. The page also lists the phone number and email address.
 
 ## Publish on GitHub Pages
 

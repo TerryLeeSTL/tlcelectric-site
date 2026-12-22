@@ -925,14 +925,6 @@ textarea:focus-visible {
   display: none;
 }
 
-.form-copy {
-  width: 100%;
-  margin-top: 0.75rem;
-  min-height: 10rem;
-  font-family: var(--mono);
-  font-size: 0.85rem;
-}
-
 .hp {
   position: absolute;
   left: -10000px;
@@ -947,6 +939,100 @@ textarea:focus-visible {
   border-radius: 8px;
   padding: 0.75rem 0.85rem;
   margin-bottom: 0.9rem;
+}
+
+.sent-banner {
+  background: var(--bg);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.15rem 1.15rem;
+  border-left: 4px solid var(--gold);
+  margin-bottom: 1rem;
+}
+
+.sent-banner h2 {
+  font-size: 1.35rem;
+}
+
+.sent-banner p {
+  margin-top: 0.45rem;
+  color: var(--text-soft);
+}
+
+.photo-field input[type="file"] {
+  padding: 0.55rem 0.65rem;
+}
+
+.photo-status {
+  margin-top: 0.45rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.photo-status:empty {
+  display: none;
+}
+
+.photo-previews {
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.photo-preview {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.55rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.photo-preview img {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--paper-muted);
+}
+
+.photo-name,
+.photo-size {
+  overflow-wrap: anywhere;
+}
+
+.photo-name {
+  font-weight: 800;
+}
+
+.photo-size {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.photo-remove {
+  min-height: 2.6rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.photo-remove:hover {
+  background: var(--paper-muted);
+}
+
+.form-actions .button:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 
 /* Footer and mobile dock ------------------------------------------------ */
