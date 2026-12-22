@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Request a Free Estimate | TLC Electric</title>
-  <meta name="description" content="Request a free estimate from TLC Electric. Call 314-486-2844 or email our team the job details. Serving St. Louis County and the City of St. Louis.">
+  <meta name="description" content="Request a free estimate from TLC Electric. Send the job details and optional photos, or call 314-486-2844. Serving St. Louis County and the City of St. Louis.">
   <meta name="theme-color" content="#111111">
   <meta name="format-detection" content="telephone=no">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="TLC Electric">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Request a Free Estimate | TLC Electric">
-  <meta property="og:description" content="Request a free estimate from TLC Electric. Call 314-486-2844 or email our team the job details. Serving St. Louis County and the City of St. Louis.">
+  <meta property="og:description" content="Request a free estimate from TLC Electric. Send the job details and optional photos, or call 314-486-2844. Serving St. Louis County and the City of St. Louis.">
   <meta property="og:url" content="https://tlcelectric.co/estimate.html">
   <meta property="og:image" content="https://tlcelectric.co/assets/og-image.png">
   <meta property="og:image:secure_url" content="https://tlcelectric.co/assets/og-image.png">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="TLC Electric, licensed electrician in Ballwin and St. Louis, Missouri">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Request a Free Estimate | TLC Electric">
-  <meta name="twitter:description" content="Request a free estimate from TLC Electric. Call 314-486-2844 or email our team the job details. Serving St. Louis County and the City of St. Louis.">
+  <meta name="twitter:description" content="Request a free estimate from TLC Electric. Send the job details and optional photos, or call 314-486-2844. Serving St. Louis County and the City of St. Louis.">
   <meta name="twitter:image" content="https://tlcelectric.co/assets/og-image.png">
   <meta name="twitter:image:alt" content="TLC Electric, licensed electrician in Ballwin and St. Louis, Missouri">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -231,21 +231,30 @@
         </ol></nav>
         <p class="eyebrow">Free estimate</p>
         <h1>Request an estimate</h1>
-        <p class="lede">The form opens an email to terry@tlcelectric.co with your answers filled in. Send that message to submit the request. Nothing is stored on this website. You can also call <a class="text-link" href="tel:+13144862844">314-486-2844</a>.</p>
+        <p class="lede">Send the job details on this form, and add photos if you have them. The request goes to TLC Electric. This website does not store it. You can also call <a class="text-link" href="tel:+13144862844">314-486-2844</a>.</p>
       </div>
     </section>
     <section class="section section-light">
+      <div class="container">
+        <div id="sent-banner" class="sent-banner" hidden>
+          <h2>Request sent</h2>
+          <p>Thank you. TLC Electric received your estimate request. Our team will follow up by the contact method you picked.</p>
+        </div>
+      </div>
       <div class="container estimate-layout">
-        <form id="estimate-form" class="form-card" action="mailto:terry@tlcelectric.co" method="post">
+        <form id="estimate-form" class="form-card" action="https://formsubmit.co/terry@tlcelectric.co" method="post" enctype="multipart/form-data">
           <noscript>
-            <p class="noscript-note">This form needs JavaScript to open the email draft. Email <a href="mailto:terry@tlcelectric.co">terry@tlcelectric.co</a> or call <a href="tel:+13144862844">314-486-2844</a>.</p>
+            <p class="noscript-note">This form still submits without JavaScript. Photos are optional, and large phone photos may need to be smaller. You can also email <a href="mailto:terry@tlcelectric.co">terry@tlcelectric.co</a> or call <a href="tel:+13144862844">314-486-2844</a>.</p>
           </noscript>
-          <p class="req-note" id="form-help">Fields marked with * are required. The message goes to TLC Electric.</p>
+          <p class="req-note" id="form-help">Fields marked with * are required. Photos are optional. The request goes to TLC Electric.</p>
           <div class="hp" aria-hidden="true">
             <label for="company-website">Company website</label>
-            <input id="company-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+            <input id="company-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
           </div>
-          <input type="hidden" name="_subject" value="Website estimate request">
+          <input type="hidden" name="_subject" value="New TLC Electric Estimate Request">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://tlcelectric.co/estimate.html?sent=1">
+          <input type="hidden" name="_url" value="https://tlcelectric.co/estimate.html">
           <div class="form-row">
             <div class="field">
               <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
@@ -283,12 +292,19 @@
             <label class="choice"><input type="radio" name="contact_method" value="Phone" required> Phone</label>
             <label class="choice"><input type="radio" name="contact_method" value="Email"> Email</label>
           </fieldset>
+          <div class="field photo-field">
+            <label for="photos">Photos (optional)</label>
+            <input id="photos" name="attachment" type="file" accept="image/*" multiple aria-describedby="photos-hint photos-status">
+            <p class="hint" id="photos-hint">Add up to 5 photos of your panel, outlet, lighting, or project area.</p>
+            <p id="photos-status" class="photo-status" role="status" aria-live="polite"></p>
+            <ul id="photo-previews" class="photo-previews" hidden></ul>
+            <div id="attachment-fields" hidden></div>
+          </div>
           <div class="form-actions">
             <button class="button button-primary" type="submit">Request a Free Estimate</button>
-            <p class="hint form-note">Sending opens your email app addressed to terry@tlcelectric.co. You still need to send the message.</p>
+            <p class="hint form-note">Submitting sends this request, and any photos you added, to TLC Electric.</p>
           </div>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-          <textarea id="form-copy" class="form-copy" hidden readonly aria-label="Estimate details to paste into the email"></textarea>
         </form>
         <aside class="contact-card">
           <p class="eyebrow">Call or email</p>
@@ -310,14 +326,14 @@
             <span class="step-num">1</span>
             <div>
               <h2>Write it down</h2>
-              <p>Name, a way to reach you, the city or address, and what the electrical work is.</p>
+              <p>Name, a way to reach you, the city or address, what the electrical work is, and photos if you have them.</p>
             </div>
           </li>
           <li>
             <span class="step-num">2</span>
             <div>
-              <h2>Send the email</h2>
-              <p>Your email app opens a draft to terry@tlcelectric.co. Send it. The website does not keep a copy.</p>
+              <h2>Submit the request</h2>
+              <p>The form sends your answers and any photos to TLC Electric. This website does not keep a copy.</p>
             </div>
           </li>
           <li>
@@ -372,7 +388,7 @@
     </div>
     <div class="container footer-base">
       <p>© 2026 TLC Electric LLC. Ballwin, Missouri.</p>
-      <p>Estimate requests are emailed from your device. This website does not store them.</p>
+      <p>Estimate requests go to TLC Electric. This website does not store them.</p>
     </div>
   </footer>
   <div class="dock">
