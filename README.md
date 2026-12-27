@@ -26,7 +26,7 @@ Palette: ink `#111111`, charcoal `#1A1A1A` and `#222222`, gold `#F4B82A` with `#
 | --- | --- |
 | `index.html` | Home. Hero, free-estimate and click-to-call buttons, license strip, service grid, short company note, service-area summary. |
 | `services.html` | The eight services, each with a short description. |
-| `about.html` | TLC Electric, founder Terry Lee Coffman, and the license, bond, and insurance facts. |
+| `about.html` | TLC Electric, founder Terry Lee Coffman, and the license, bond, insurance, and workmanship facts. |
 | `service-area.html` | Ballwin base, St. Louis County, the City of St. Louis, and the greater metro. No street address. |
 | `estimate.html` | Estimate request form. |
 | `404.html` | Missing-page message. Marked `noindex`. |
@@ -51,6 +51,8 @@ Use only the facts already on the site. Do not add reviews, star ratings, testim
 - St. Louis County Electrical Contractor License ES4541
 - Bonded in St. Louis County and the City of St. Louis
 - Insured with $1M general liability
+- All electrical work TLC Electric provides is backed by a 1-year workmanship guarantee
+- Fixtures and devices are covered under their own respective manufacturer warranties
 
 Services listed on the site: residential and small commercial electrical service; panel upgrades and service changes; lighting (interior, exterior, LED retrofits); troubleshooting and repairs; small commercial tenant build-outs; maintenance and on-call service contracts for businesses; EV charger installation (Tesla Wall Connector and Level 2); low-voltage and data cabling.
 
