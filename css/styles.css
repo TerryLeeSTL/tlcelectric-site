@@ -796,6 +796,10 @@ a:hover {
   padding-left: 1.1rem;
 }
 
+.contact-card .guarantee-note {
+  margin-top: 0.75rem;
+}
+
 .contact-card li + li {
   margin-top: 0.35rem;
 }
